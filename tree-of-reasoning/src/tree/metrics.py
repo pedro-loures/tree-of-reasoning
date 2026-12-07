@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from src.tree.tau_builder import TauTreeResult
+from ..tree.tau_builder import TauTreeResult
 
 
 def compute_tree_metrics(tree: TauTreeResult) -> dict[str, Any]:

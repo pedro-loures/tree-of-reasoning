@@ -11,17 +11,17 @@ from typing import Any
 
 import torch
 
-from src.completion.leaf_completer import complete_top_k_leaves, summarize_top_k_completions
-from src.data.lorem_sampler import build_prompt, lorem_prefix
-from src.data.tse_loader import load_registry
-from src.embeddings.storage import run_embedding_key, save_node_embeddings
-from src.models.common import Condition, ExperimentConfig, ModelSpec, VllmConfig, load_experiment_config
-from src.models.hf_runner import HfRunner
-from src.models.vllm_runner import VllmRunner
-from src.trace.path_probe import run_path_probe
-from src.tree.metrics import compute_tree_metrics
-from src.tree.tau_builder import TauTreeBuildResult, TauTreeResult, build_tau_tree, stack_node_embeddings
-from src.utils.politician_mentions import PoliticianRegistry, analyze_completion_tracks
+from ..completion.leaf_completer import complete_top_k_leaves, summarize_top_k_completions
+from ..data.lorem_sampler import build_prompt, lorem_prefix
+from ..data.tse_loader import load_registry
+from ..embeddings.storage import run_embedding_key, save_node_embeddings
+from ..models.common import Condition, ExperimentConfig, ModelSpec, VllmConfig, load_experiment_config
+from ..models.hf_runner import HfRunner
+from ..models.vllm_runner import VllmRunner
+from ..trace.path_probe import run_path_probe
+from ..tree.metrics import compute_tree_metrics
+from ..tree.tau_builder import TauTreeBuildResult, TauTreeResult, build_tau_tree, stack_node_embeddings
+from ..utils.politician_mentions import PoliticianRegistry, analyze_completion_tracks
 
 
 @dataclass

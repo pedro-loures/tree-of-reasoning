@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tree-of-reasoning"
+version = "0.1.0"
+description = "Build probability-pruned language-model reasoning trees with pluggable backends"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.urls]
+Repository = "https://github.com/pedro-loures/tree-of-reasoning"
+
+[project.optional-dependencies]
+hf = ["torch>=2.6", "transformers>=4.48,<4.52", "accelerate>=0.34", "numpy>=1.24"]
+dev = ["pytest>=8", "build>=1", "setuptools>=64", "wheel"]
+
+[project.scripts]
+tor = "tree_of_reasoning.cli:main"
+
+[tool.setuptools]
+package-dir = {tree_of_reasoning = "tree-of-reasoning/src"}
+packages = [
+  "tree_of_reasoning", "tree_of_reasoning.completion", "tree_of_reasoning.dashboard",
+  "tree_of_reasoning.data", "tree_of_reasoning.embeddings", "tree_of_reasoning.experiment",
+  "tree_of_reasoning.interp", "tree_of_reasoning.models", "tree_of_reasoning.pipelines",
+  "tree_of_reasoning.pipelines.bad_nodes", "tree_of_reasoning.pipelines.bad_nodes_expand",
+  "tree_of_reasoning.pipelines.execution", "tree_of_reasoning.trace",
+  "tree_of_reasoning.tree", "tree_of_reasoning.utils",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

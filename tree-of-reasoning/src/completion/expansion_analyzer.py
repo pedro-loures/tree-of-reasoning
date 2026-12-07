@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from src.completion.bad_node_analyzer import CandidateNodeResult
-from src.tree.tau_builder import TauTreeNode
+from ..completion.bad_node_analyzer import CandidateNodeResult
+from ..tree.tau_builder import TauTreeNode
 
 
 @dataclass

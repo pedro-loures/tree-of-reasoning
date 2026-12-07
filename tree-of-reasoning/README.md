@@ -1,5 +1,11 @@
 # tree-of-reasoning
 
+For the reusable CLI and Python API, start with the
+[repository quick start](../README.md#quick-start). Install from the repository
+root with `pip install .` (demo) or `pip install '.[hf]'` (real models).
+The instructions below describe the original research pipelines, which have
+additional dependencies and experiment-specific data.
+
 GPU experiment runner. Builds **τ-trees** from model logprobs, completes leaves, and scores answers.
 
 ## Core idea
@@ -76,6 +82,10 @@ Three evaluation tracks run per condition where applicable:
 Saved trees go to `results/dashboard_sessions/`. Publish via [tree-testing](../tree-testing/README.md#github-pages).
 
 ## Setup
+
+Run this legacy setup from `tree-of-reasoning/`. The pinned requirements reproduce
+the original CUDA research environment; the portable public tool uses the root
+`pyproject.toml` and does not require this stack.
 
 ```bash
 python -m venv .venv

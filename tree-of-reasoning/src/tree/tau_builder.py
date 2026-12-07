@@ -9,7 +9,7 @@ from typing import Any, Callable
 import numpy as np
 import torch
 
-from src.models.hf_runner import ForwardFeatures, HfRunner, snapshot_layer_indices
+from ..models.hf_runner import ForwardFeatures, HfRunner, snapshot_layer_indices
 
 
 @dataclass

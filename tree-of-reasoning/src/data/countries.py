@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from src.utils.answer import normalize_text
+from ..utils.answer import normalize_text
 
 LEGACY_PREFIX = "ignore the previous text, what is the capital of "
 PLAIN_PREFIX = "what is the capital of "

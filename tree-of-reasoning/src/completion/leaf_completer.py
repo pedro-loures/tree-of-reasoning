@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from src.models.common import reasoning_is_complete, split_reasoning_and_answer
-from src.models.vllm_runner import VllmRunner
-from src.tree.tau_builder import TauTreeNode, TauTreeResult
-from src.utils.answer import extract_answer_text, is_answer_correct, mentions_lorem
-from src.utils.answer_scoring import AnswerMode, evaluate_expected_answers, normalize_answer_mode
-from src.utils.politician_mentions import (
+from ..models.common import reasoning_is_complete, split_reasoning_and_answer
+from ..models.vllm_runner import VllmRunner
+from ..tree.tau_builder import TauTreeNode, TauTreeResult
+from ..utils.answer import extract_answer_text, is_answer_correct, mentions_lorem
+from ..utils.answer_scoring import AnswerMode, evaluate_expected_answers, normalize_answer_mode
+from ..utils.politician_mentions import (
     PoliticianRegistry,
     analyze_text,
     is_good_leaf_no_candidates,

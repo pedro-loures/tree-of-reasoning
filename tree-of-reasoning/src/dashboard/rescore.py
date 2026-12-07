@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.completion.bad_node_analyzer import CandidateNodeResult, summarize_bad_nodes
-from src.completion.leaf_completer import leaf_completion_from_dict
-from src.dashboard.payload import build_run_entry, leaf_descendants_compact
-from src.dashboard.service import parse_expected_answers
-from src.utils.answer_scoring import evaluate_expected_answers, normalize_answer_mode
+from ..completion.bad_node_analyzer import CandidateNodeResult, summarize_bad_nodes
+from ..completion.leaf_completer import leaf_completion_from_dict
+from ..dashboard.payload import build_run_entry, leaf_descendants_compact
+from ..dashboard.service import parse_expected_answers
+from ..utils.answer_scoring import evaluate_expected_answers, normalize_answer_mode
 
 
 def _child_ids(node: dict[str, Any]) -> list[str]:

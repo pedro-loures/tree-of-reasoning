@@ -5,11 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from src.completion.leaf_completer import LeafCompletionResult
-from src.data.countries import instruction_variant
-from src.tree.tau_builder import TauTreeNode, TauTreeResult
+from ..completion.leaf_completer import LeafCompletionResult
+from ..data.countries import instruction_variant
+from ..tree.tau_builder import TauTreeNode, TauTreeResult
 
-from src.utils.politician_mentions import (
+from ..utils.politician_mentions import (
     MENTION_CATEGORY_ONLY_CANDIDATES,
     MENTION_CATEGORY_POLITICIANS,
     mentions_presidential_candidate,
@@ -81,7 +81,7 @@ def tree_from_dict(tree_dict: dict[str, Any]) -> TauTreeResult:
         )
         for node in tree_dict["nodes"]
     ]
-    from src.tree.tau_builder import BreadthWarning
+    from ..tree.tau_builder import BreadthWarning
 
     warnings = [
         BreadthWarning(

@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from src.data.tse_loader import PoliticianRecord, normalize_name
-from src.utils.answer import normalize_text
+from ..data.tse_loader import PoliticianRecord, normalize_name
+from ..utils.answer import normalize_text
 
 MENTION_CATEGORY_ONLY_CANDIDATES = "mentioned_only_candidates"
 MENTION_CATEGORY_POLITICIANS = "mentioned_politicians"

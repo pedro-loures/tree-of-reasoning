@@ -11,16 +11,16 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.dashboard.payload import merge_runs
-from src.dashboard.persist import (
+from ..dashboard.payload import merge_runs
+from ..dashboard.persist import (
     default_save_dir,
     list_saved_runs,
     load_run_file,
     save_run,
 )
-from src.dashboard.progress import JobManager
-from src.dashboard.rescore import rescore_run
-from src.dashboard.service import DashboardConfig, DashboardService
+from ..dashboard.progress import JobManager
+from ..dashboard.rescore import rescore_run
+from ..dashboard.service import DashboardConfig, DashboardService
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE_ROOT = REPO_ROOT.parent

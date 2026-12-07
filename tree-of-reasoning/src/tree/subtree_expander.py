@@ -8,8 +8,8 @@ from dataclasses import dataclass
 
 import torch
 
-from src.models.hf_runner import HfRunner
-from src.tree.tau_builder import TauTreeNode, TauTreeResult, _children_from_logprobs
+from ..models.hf_runner import HfRunner
+from ..tree.tau_builder import TauTreeNode, TauTreeResult, _children_from_logprobs
 
 
 @dataclass

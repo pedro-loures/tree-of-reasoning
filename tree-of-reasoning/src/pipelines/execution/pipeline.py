@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.experiment.runner import run_experiment
+from ...experiment.runner import run_experiment
 
 
 class ExecutionPipeline:

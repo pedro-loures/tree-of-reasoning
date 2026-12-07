@@ -7,25 +7,63 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  package:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        package: [tree-of-reasoning, tree-testing]
+        python: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
 
-      - name: Install dependencies
-        working-directory: ${{ matrix.package }}
+      - name: Install public tool and development dependencies
+        run: python -m pip install '.[dev]'
+      - name: Test portable API and CLI
+        run: python -m pytest tests -v
+      - name: Build wheel and source distribution
+        run: python -m build
+      - name: Verify wheel outside checkout
+        working-directory: ${{ runner.temp }}
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pytest
+          python -m pip install --force-reinstall --no-deps "$GITHUB_WORKSPACE"/dist/*.whl
+          tor --help
+          tor demo --output wheel-demo.json
+          python -m tree_of_reasoning inspect wheel-demo.json
+      - name: Verify source distribution installation
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m pip install --force-reinstall --no-deps "$GITHUB_WORKSPACE"/dist/*.tar.gz
+          tor demo --method adaptive --output sdist-demo.json
 
-      - name: Run pytest
-        working-directory: ${{ matrix.package }}
-        run: pytest tests/ -v --ignore=tests/smoke 2>/dev/null || pytest tests/ -v
+  model-and-legacy-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install CPU-only model dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install '.[hf,dev]'
+      - name: Test public API with a tiny local model
+        run: python -m pytest tests -v
+      - name: Test legacy tree and model interfaces
+        working-directory: tree-of-reasoning
+        run: python -m pytest tests/test_tau_builder.py tests/test_subtree_expander.py tests/test_helpers.py tests/test_adaptive_builder.py -v
+
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install analysis dependencies
+        run: python -m pip install -r tree-testing/requirements.txt
+      - name: Test analysis
+        working-directory: tree-testing
+        run: python -m pytest tests -v

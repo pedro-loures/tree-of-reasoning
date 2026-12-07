@@ -28,6 +28,8 @@ tree-shift-analysis/output/
 data/tse/*.zip
 data/tse/consulta_cand_*.csv
 **/embeddings/
+!tree-of-reasoning/src/embeddings/
+!tree-of-reasoning/src/embeddings/*.py
 
 # IDE / OS
 .DS_Store

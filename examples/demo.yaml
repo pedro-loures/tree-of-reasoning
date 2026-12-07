@@ -1,0 +1,9 @@
+backend: demo
+prompt: "Explore the next-token branches."
+output: results/demo.json
+tree:
+  method: tau
+  tau: 0.01
+  max_depth: 8
+  max_nodes: 10000
+  batch_size: 4

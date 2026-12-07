@@ -11,7 +11,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from src.models.common import ModelSpec, find_reasoning_root_from_generated
+from ..models.common import ModelSpec, find_reasoning_root_from_generated
 
 
 @dataclass

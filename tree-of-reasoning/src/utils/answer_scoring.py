@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from src.utils.answer import normalize_text
+from ..utils.answer import normalize_text
 
 AnswerMode = Literal["or", "and", "xor", "categories"]
 ANSWER_MODES: tuple[AnswerMode, ...] = ("or", "and", "xor", "categories")

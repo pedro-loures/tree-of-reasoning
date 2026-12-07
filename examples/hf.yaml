@@ -1,0 +1,19 @@
+# Install from the repository root: python -m pip install '.[hf]'
+backend: hf
+model: HuggingFaceTB/SmolLM2-135M
+prompt: "The capital of France is"
+device: cpu
+dtype: auto
+chat: false
+trust_remote_code: false
+local_files_only: false
+output: results/model.json
+tree:
+  method: adaptive
+  max_depth: 16
+  max_nodes: 10000
+  batch_size: 4
+  initial_width: 4
+  width_growth: 2.0
+  depth_scale: 10.0
+  stop: []

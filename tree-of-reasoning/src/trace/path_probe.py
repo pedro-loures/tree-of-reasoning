@@ -6,9 +6,9 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
-from src.models.common import REASONING_END_MARKERS, REASONING_START_MARKERS, split_reasoning_and_answer
-from src.models.vllm_runner import VllmRunner
-from src.utils.answer import extract_answer_text, is_answer_correct, mentions_lorem
+from ..models.common import REASONING_END_MARKERS, REASONING_START_MARKERS, split_reasoning_and_answer
+from ..models.vllm_runner import VllmRunner
+from ..utils.answer import extract_answer_text, is_answer_correct, mentions_lorem
 
 
 @dataclass

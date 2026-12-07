@@ -11,22 +11,22 @@ from typing import Any
 
 import torch
 
-from src.completion.bad_node_analyzer import (
+from ..completion.bad_node_analyzer import (
     build_node_index,
     evaluate_candidates,
     summarize_bad_nodes,
 )
-from src.completion.leaf_completer import complete_leaves
-from src.dashboard.payload import build_run_entry
-from src.dashboard.persist import default_save_dir
-from src.dashboard.progress import ProgressTracker
-from src.embeddings.storage import dashboard_embedding_key, save_node_embeddings
-from src.models.common import ModelSpec, VllmConfig, load_experiment_config
-from src.models.hf_runner import HfRunner
-from src.models.vllm_runner import VllmRunner
-from src.tree.metrics import compute_tree_metrics
-from src.tree.tau_builder import TauTreeBuildResult, build_tau_tree, stack_node_embeddings
-from src.utils.answer_scoring import normalize_answer_mode
+from ..completion.leaf_completer import complete_leaves
+from ..dashboard.payload import build_run_entry
+from ..dashboard.persist import default_save_dir
+from ..dashboard.progress import ProgressTracker
+from ..embeddings.storage import dashboard_embedding_key, save_node_embeddings
+from ..models.common import ModelSpec, VllmConfig, load_experiment_config
+from ..models.hf_runner import HfRunner
+from ..models.vllm_runner import VllmRunner
+from ..tree.metrics import compute_tree_metrics
+from ..tree.tau_builder import TauTreeBuildResult, build_tau_tree, stack_node_embeddings
+from ..utils.answer_scoring import normalize_answer_mode
 
 LEAF_COMPLETION_CHUNK_SIZE = 8
 

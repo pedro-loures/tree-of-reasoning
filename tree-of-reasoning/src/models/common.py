@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-from src.data.countries import CountrySpec, instruction_from_template, load_countries
+from ..data.countries import CountrySpec, instruction_from_template, load_countries
 
 _THINK_OPEN = "<" + "think" + ">"
 _REDACTED_THINK_OPEN = "<" + "redacted_thinking" + ">"
